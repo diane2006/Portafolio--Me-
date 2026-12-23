@@ -1,244 +1,50 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portafolio personal de Dayana Santana, estudiante de Desarrollo y Gestión de Software.">
-  <title>Dayana Santana | Portafolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portafolio de Dayana Dianeth Santana: desarrollo de software, proyectos web y diseño de interfaces desde Panamá.">
+<meta name="theme-color" content="#161319">
+<title>Dayana Santana · Desarrollo de software</title>
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <div class="cursor-glow" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <nav class="navbar container" aria-label="Navegación principal">
-      <a class="brand" href="#inicio" aria-label="Ir al inicio">
-        <span class="brand-icon">&lt;/&gt;</span>
-        <span>Dayana Santana</span>
-      </a>
-
-      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
-      <div class="nav-links">
-        <a class="active" href="#inicio">Inicio</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#habilidades">Habilidades</a>
-        <a href="#cv">CV</a>
-        <a href="#contacto">Contacto</a>
-      </div>
-
-      <div class="nav-actions">
-        <a href="https://github.com/diane2006" target="_blank" rel="noopener noreferrer" aria-label="GitHub">◉</a>
-        <button id="themeToggle" aria-label="Cambiar tema">☾</button>
-      </div>
-    </nav>
-  </header>
-
-  <main id="contenido">
-    <section id="inicio" class="hero section">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">DESARROLLADORA DE SOFTWARE · PANAMÁ</p>
-          <h1>Dayana <br><span>Santana </span></h1>
-          <p class="hero-text">
-            Estudiante de Licenciatura en Desarrollo y Gestión de Software.
-            Me gusta programar, especialmente en el área web, y también disfruto
-            el diseño de interfaces en Figma.
-          </p>
-
-          <div class="availability"><span></span> Abierta a nuevas oportunidades</div>
-
-          <div class="hero-buttons">
-            <a class="btn btn-primary" href="#proyectos">Ver proyectos <span>→</span></a>
-            <a class="btn btn-outline" href="cv.html" target="_blank" rel="noopener">Descargar CV <span>↓</span></a>
-          </div>
-
-          <div class="social-row">
-            <a href="https://github.com/diane2006" target="_blank" rel="noopener noreferrer">
-              <span class="social-icon">◉</span> GitHub
-            </a>
-            <a href="#contacto"><span class="link-icon">↗</span> Contacto</a>
-          </div>
-        </div>
-
-        <div class="hero-photo-wrap reveal">
-          <div class="photo-frame">
-           <img src="dayana.jpg" alt="Foto de Dayana Dianeth Santana Chirú">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="sobre-mi" class="section">
-      <div class="container about-grid">
-        <div class="reveal">
-          <p class="eyebrow">SOBRE MÍ</p>
-          <h2>Hola, soy <span>Dayana</span></h2>
-          <p>
-            Tengo 20 años y estudio Licenciatura en Desarrollo y Gestión de Software.
-            Me gusta programar y tengo especial interés por el desarrollo web.
-          </p>
-          <p>
-            También me interesa el diseño de interfaces y trabajo con Figma.
-            Me gusta aprender, crear proyectos y seguir desarrollando mis habilidades.
-          </p>
-          <a class="btn btn-outline small" href="#habilidades">Ver habilidades <span>→</span></a>
-        </div>
-
-        <div class="info-card reveal">
-          <div class="info-item"><span class="info-symbol">⌘</span><div><strong>Estudios</strong><small>Licenciatura en Desarrollo y Gestión de Software</small></div></div>
-          <div class="info-item"><span class="info-symbol">⌖</span><div><strong>Interés principal</strong><small>Desarrollo web</small></div></div>
-          <div class="info-item"><span class="info-symbol">▱</span><div><strong>Diseño</strong><small>Interfaces en Figma</small></div></div>
-          <div class="info-item"><span class="info-symbol">+</span><div><strong>Intereses</strong><small>Programación · Desarrollo web · Diseño de interfaces</small></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="proyectos" class="section projects-section">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <p class="eyebrow">PROYECTOS</p>
-            <h2>Mis proyectos</h2>
-            <p>Aquí puedes conocer algunos de los proyectos en los que he trabajado.</p>
-          </div>
-        </div>
-
-        <div class="project-grid">
-          <article class="project-card reveal">
-            <div class="project-visual georeseña">
-              <div class="mini-window"><span></span><span></span><span></span><b>GeoReseña</b></div>
-              <div class="map-lines"></div>
-              <div class="map-pin">⌖</div>
-            </div>
-            <div class="project-body">
-              <h3>GeoReseña</h3>
-              <p>Plataforma web de reseñas geolocalizadas.</p>
-              <div class="tags"><span>React</span><span>Next.js</span><span>Supabase</span></div>
-              <a href="https://github.com/diane2006/Portafolio--Me-" target="_blank" rel="noopener noreferrer" class="project-link">Ver en GitHub ↗</a>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-visual carga">
-              <div class="code-panel">
-                <div class="code-line long"></div><div class="code-line"></div>
-                <div class="code-line short"></div><div class="code-line long"></div>
-                <div class="code-button">Sistema de Carga Aérea</div>
-              </div>
-            </div>
-            <div class="project-body">
-              <h3>Sistema Inteligente de Gestión de Carga Aérea</h3>
-              <p>Proyecto de gestión desarrollado en Java.</p>
-              <div class="tags"><span>Java</span><span>NetBeans</span><span>Swing</span><span>Maven</span></div>
-              <a href="https://github.com/diane2006" target="_blank" rel="noopener noreferrer" class="project-link">Ver en GitHub ↗</a>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-visual interface">
-              <div class="ui-preview">
-                <div class="ui-sidebar"></div>
-                <div class="ui-content"><div></div><div></div><div></div><div></div></div>
-              </div>
-            </div>
-            <div class="project-body">
-              <h3>Diseño de interfaces</h3>
-              <p>Diseño de interfaces y prototipos realizados en Figma.</p>
-              <div class="tags"><span>Figma</span><span>UI</span><span>Prototipos</span></div>
-              <a href="https://github.com/diane2006" target="_blank" rel="noopener noreferrer" class="project-link">Ver en GitHub ↗</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="habilidades" class="section">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <p class="eyebrow">HABILIDADES</p>
-            <h2>Tecnologías y herramientas</h2>
-            <p>Lenguajes, tecnologías y herramientas con las que tengo conocimientos.</p>
-          </div>
-        </div>
-
-        <div class="skills-grid reveal">
-          <div class="skill"><span class="skill-logo java">JV</span><b>Java</b></div>
-          <div class="skill"><span class="skill-logo cpp">C++</span><b>C++</b></div>
-          <div class="skill"><span class="skill-logo cs">C#</span><b>C#</b></div>
-          <div class="skill"><span class="skill-logo py">PY</span><b>Python</b></div>
-          <div class="skill"><span class="skill-logo js">JS</span><b>JavaScript</b></div>
-          <div class="skill"><span class="skill-logo html">&lt;/&gt;</span><b>HTML</b></div>
-          <div class="skill"><span class="skill-logo css">#</span><b>CSS</b></div>
-          <div class="skill"><span class="skill-logo sql">SQL</span><b>SQL Server</b></div>
-          <div class="skill"><span class="skill-logo pg">PG</span><b>PostgreSQL</b></div>
-          <div class="skill"><span class="skill-logo figma">F</span><b>Figma</b></div>
-          <div class="skill"><span class="skill-logo ps">Ps</span><b>Adobe Photoshop</b></div>
-          <div class="skill"><span class="skill-logo cap">CC</span><b>CapCut</b></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="cv" class="section cv-section">
-      <div class="container cv-grid">
-        <div class="reveal">
-          <p class="eyebrow">CV</p>
-          <h2>Mi hoja de vida</h2>
-          <p>
-            Consulta mi información académica, habilidades y proyectos en una página
-            preparada para imprimir o guardar como PDF.
-          </p>
-          <a class="btn btn-primary" href="cv.html" target="_blank" rel="noopener">Abrir CV <span>↗</span></a>
-        </div>
-        <div class="cv-preview reveal">
-          <div class="paper">
-            <div class="paper-title">DAYANA <br>SANTANA </div>
-            <div class="paper-sub">Software Development</div>
-            <div class="paper-line wide"></div>
-            <div class="paper-line"></div><div class="paper-line"></div>
-            <div class="paper-line wide"></div>
-            <div class="paper-columns"><div></div><div></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contacto" class="section contact-section">
-      <div class="container contact-grid">
-        <div class="reveal">
-          <p class="eyebrow">CONTACTO</p>
-          <h2>Hablemos</h2>
-          <p>Si quieres conocer más sobre mis proyectos o ponerte en contacto conmigo, puedes escribirme desde este formulario.</p>
-        </div>
-
-        <form id="contactForm" class="contact-form reveal">
-          <label for="name">Nombre<input type="text" id="name" name="name" autocomplete="name" required placeholder="Tu nombre"></label>
-          <label for="message">Mensaje<textarea id="message" name="message" rows="5" required placeholder="Escribe tu mensaje"></textarea></label>
-          <button class="btn btn-primary" type="submit">Enviar mensaje <span>→</span></button>
-          <p id="formStatus" class="form-status" role="status"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <a class="brand" href="#inicio"><span class="brand-icon">&lt;/&gt;</span><span>Dayana Santana</span></a>
-      <span>Desarrollo de Software · Panamá</span>
-      <a href="https://github.com/diane2006" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
-  </footer>
-
-  <div id="toast" class="toast" role="status"></div>
-  <script src="script.js"></script>
-</body>
-</html>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="site-header"><nav class="shell navbar" aria-label="Navegación principal">
+<a class="brand" href="#inicio"><span class="mark">d<span>.</span></span> <span>dayana<span class="brand-sub"> / portfolio</span></span></a>
+<button class="menu-toggle icon-btn" type="button" aria-label="Abrir menú" aria-controls="nav-links" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="nav-links" id="nav-links"><a href="#inicio" aria-current="location">Inicio</a><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#habilidades">Habilidades</a><a href="#contacto">Contacto</a></div>
+<button class="icon-btn theme-toggle" type="button" aria-label="Activar tema claro" title="Cambiar tema">☀</button>
+</nav></header>
+<main id="contenido">
+<section id="inicio" class="shell hero">
+<div class="hero-copy"><span class="kicker"><span class="dot"></span> Panamá · Desarrollo de software</span>
+<h1>Hola, soy<br>Dayana <span>Santana.</span></h1>
+<p class="intro">Diseño y desarrollo soluciones digitales que las personas puedan usar de verdad.</p>
+<p class="muted">Estudiante de Desarrollo y Gestión de Software en la UTP. Me interesa la programación web, el diseño de interfaces y convertir ideas en proyectos funcionales.</p>
+<div class="actions"><a class="button primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">↘</span></a><a class="button secondary" href="cv.html">Ver CV <span aria-hidden="true">↗</span></a></div>
+<div class="hero-meta"><span><i></i> Abierta a oportunidades</span><a href="https://github.com/diane2006">GitHub <span aria-hidden="true">↗</span></a></div>
+</div>
+<div class="portrait-panel"><div class="portrait-top"><span>01 / MI HISTORIA</span><span>PA · 2026</span></div><img src="dayana-web.jpg" width="760" height="1350" alt="Retrato de Dayana Santana" fetchpriority="high"><div class="portrait-bottom"><span>Dayana Dianeth Santana</span><span>✳</span></div></div>
+</section>
+<section class="shell section" id="proyectos"><div class="section-head"><div><p class="kicker">01 / TRABAJO SELECCIONADO</p><h2>Proyectos<span>.</span></h2></div><p>De las ideas al código. Una selección de trabajos académicos, colaborativos y personales.</p></div>
+<article class="featured card">
+<div class="project-art arroz" aria-hidden="true"><div class="art-top"><span>IDIAP / ARROZ</span><span>01</span></div><div class="rice-mark"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100 180V34M100 150Q32 142 25 53Q95 63 100 150ZM100 125Q168 117 175 28Q105 38 100 125Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M100 167 45 82M100 145 152 53M100 105 75 57M100 85 122 44" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-dasharray="2 7"/></svg></div><div class="art-bottom">SISTEMA DE GESTIÓN AGRÍCOLA<br><small>Ilustración del proyecto</small></div></div>
+<div class="project-body"><div class="project-meta"><span class="badge">Destacado</span><span>Trabajo en equipo · 2026</span></div><h3>Proyecto Arroz / IDIAP</h3><p>Plataforma de gestión de ensayos agrícolas, desarrollada en equipo como proyecto universitario.</p>
+<h4>Mis contribuciones</h4><ul class="contributions"><li>Centro de ayuda y estructura del manual de usuario. <a href="https://github.com/MxguelS/IDIAP/pull/14" aria-label="Ver contribución PR 14">PR #14 ↗</a></li><li>Listado de Personas en tarjetas adaptables y cierre de sesión con confirmación. <a href="https://github.com/MxguelS/IDIAP/pull/20" aria-label="Ver contribución PR 20">PR #20 ↗</a></li><li>Manuales de usuario y administrador V2. <a href="https://github.com/MxguelS/IDIAP/pull/30" aria-label="Ver contribución PR 30">PR #30 ↗</a></li></ul>
+<div class="tags"><span>C#</span><span>.NET</span><span>Blazor</span><span>PostgreSQL</span></div><div class="project-links"><a href="https://github.com/MxguelS/IDIAP/blob/main/CONTRIBUTORS.md">Ver contribuciones ↗</a><a href="https://proyectoarroz.farm/">Ver sistema ↗</a></div></div></article>
+<div class="project-grid">
+<article class="card"><div class="project-art memory-art" aria-hidden="true"><div class="art-top"><span>MEMOROLL</span><span>02</span></div><div class="polaroids"><i></i><i></i><i></i></div><div class="art-bottom">Recuerdos compartidos <small>Ilustración</small></div></div><div class="project-body"><div class="project-meta"><span class="badge">Personal</span><span>Aplicación web</span></div><h3>Memoroll</h3><p>Álbum colaborativo para publicar y explorar recuerdos mediante fotos y videos. Diseño adaptable, almacenamiento de medios y panel privado de administración.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span><span>Vercel</span></div><div class="project-links"><a href="https://github.com/diane2006/Memoroll.">Ver repositorio ↗</a></div></div></article>
+<article class="card"><div class="project-art agro-art" aria-hidden="true"><div class="art-top"><span>AGRO COCLÉ DIGITAL</span><span>03</span></div><div class="agro-symbol"><svg viewBox="0 0 200 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 94Q55 15 100 68Q155 12 200 94M0 79Q60 0 117 62M0 100Q65 32 100 82Q151 33 200 100M45 100Q65 66 85 85M142 100Q165 66 190 90"/><circle cx="143" cy="25" r="16"/></svg></div><div class="art-bottom">PRODUCTOS · COMUNIDAD <small>Ilustración</small></div></div><div class="project-body"><div class="project-meta"><span class="badge">Académico</span><span>Trabajo en equipo</span></div><h3>Agro Coclé Digital</h3><p>Sitio de promoción agrícola local, con catálogo, noticias, ofertas, trivia y un CMS para administrar contenido. Proyecto de Software V.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Figma</span></div></div></article>
+<article class="card compact"><div class="project-body"><div class="project-meta"><span class="badge">Académico</span></div><h3>Sistema de gestión de carga aérea</h3><p>Proyecto de gestión desarrollado en Java con interfaces de escritorio.</p><div class="tags"><span>Java</span><span>NetBeans</span><span>Swing</span><span>Maven</span></div></div></article>
+<article class="card compact"><div class="project-body"><div class="project-meta"><span class="badge">Diseño</span></div><h3>Diseño de interfaces</h3><p>Prototipos y diseño de experiencias digitales en Figma, con interés en interfaces claras y funcionales.</p><div class="tags"><span>UI/UX</span><span>Figma</span><span>Prototipado</span></div></div></article>
+<article class="card compact"><div class="project-body"><div class="project-meta"><span class="badge">Concepto</span></div><h3>GeoReseña</h3><p>Concepto de plataforma de reseñas geolocalizadas.</p><div class="tags"><span>Diseño web</span><span>Geolocalización</span></div></div></article>
+<article class="card compact"><div class="project-body"><div class="project-meta"><span class="badge">Prototipo</span></div><h3>Café Diane</h3><p>Propuesta de menú digital y administración de productos y ventas para un pequeño negocio.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div></article>
+</div>
+</section>
+<section class="shell section" id="sobre-mi"><div class="section-head"><div><p class="kicker">02 / PERFIL</p><h2>Sobre mí<span>.</span></h2></div><p>Curiosidad, aprendizaje y atención a los detalles.</p></div><div class="about-grid"><div><p class="large-text">Me gusta tanto resolver problemas con código como pensar en cómo se siente usar una interfaz.</p><p class="muted">Estoy construyendo experiencia mediante proyectos universitarios y personales. Disfruto trabajar en equipo, probar ideas y aprender tecnologías nuevas que me permitan crear productos útiles.</p></div><div class="facts"><div><span>FORMACIÓN</span><strong>Universidad Tecnológica de Panamá</strong><p>Licenciatura en Desarrollo y Gestión de Software</p></div><div><span>ENFOQUE</span><strong>Desarrollo web + UI/UX</strong><p>Interfaces, lógica de programación y bases de datos</p></div></div></div></section>
+<section class="shell section" id="habilidades"><div class="section-head"><div><p class="kicker">03 / HERRAMIENTAS</p><h2>Mi stack<span>.</span></h2></div><p>Tecnologías que he utilizado o estoy aprendiendo.</p></div><div class="skills-grid"><article class="skill"><span class="skill-number">01</span><h3>Desarrollo</h3><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span><span>C#</span><span>Java</span><span>C</span><span>C++</span><span>Python</span><span>Blazor</span></div></article><article class="skill"><span class="skill-number">02</span><h3>Datos y herramientas</h3><div class="tags"><span>PostgreSQL</span><span>SQL Server</span><span>MySQL</span><span>Supabase</span><span>Git</span><span>GitHub</span><span>Vercel</span></div></article><article class="skill"><span class="skill-number">03</span><h3>Diseño y contenido</h3><div class="tags"><span>Figma</span><span>Canva</span><span>Photoshop (básico)</span><span>CapCut</span></div></article></div></section>
+<section class="shell section contact" id="contacto"><div class="contact-panel"><p class="kicker">04 / CONECTEMOS</p><h2>¿Creamos algo<span>?</span></h2><p>Conoce mi trabajo, explora mi código o consulta mi hoja de vida.</p><div class="actions"><a class="button primary" href="https://github.com/diane2006">Mi perfil de GitHub ↗</a><a class="button secondary" href="cv.html">Consultar CV ↗</a></div></div></section>
+</main>
+<footer class="shell footer"><span>© 2026 Dayana Santana</span><span>Hecho con curiosidad y código.</span><a href="#inicio">Volver al inicio ↑</a></footer>
+</body></html>
