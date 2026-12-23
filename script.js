@@ -1,46 +1,45 @@
-(() => {
-  const root = document.documentElement;
-  const menu = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".nav-links");
-  const theme = document.querySelector(".theme-toggle");
-  const links = [...nav.querySelectorAll("a")];
-  function menuOpen(open) {
-    nav.classList.toggle("open", open);
-    menu.setAttribute("aria-expanded", String(open));
-    menu.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-  }
-  menu.addEventListener("click", () => menuOpen(menu.getAttribute("aria-expanded") !== "true"));
-  links.forEach(link => link.addEventListener("click", () => menuOpen(false)));
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-      menuOpen(false);
-      menu.focus();
+const theme = document.getElementById('theme');
+
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  theme.textContent = dark ? '☀' : '☾';
+  theme.setAttribute('aria-pressed', String(dark));
+  theme.setAttribute('aria-label', dark ? 'Activar tema claro' : 'Activar tema oscuro');
+}
+
+try {
+  applyTheme(localStorage.getItem('dayana-theme') === 'dark');
+} catch {
+  applyTheme(false);
+}
+
+theme.addEventListener('click', () => {
+  const dark = !document.body.classList.contains('dark');
+  applyTheme(dark);
+  try { localStorage.setItem('dayana-theme', dark ? 'dark' : 'light'); } catch {}
+});
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        // Only animate when a card enters the viewport. Content remains visible without JS.
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
     }
-  });
-  function setTheme(value) {
-    root.dataset.theme = value;
-    theme.textContent = value === "light" ? "☾" : "☀";
-    theme.setAttribute("aria-label", value === "light" ? "Activar tema oscuro" : "Activar tema claro");
+  }, { threshold: 0.15 });
+  for (const card of document.querySelectorAll('.tile, .project, .coming, .connect')) {
+    observer.observe(card);
   }
-  let saved;
-  try { saved = localStorage.getItem("dayana-theme"); } catch {}
-  setTheme(saved === "light" ? "light" : "dark");
-  theme.addEventListener("click", () => {
-    const value = root.dataset.theme === "light" ? "dark" : "light";
-    setTheme(value);
-    try { localStorage.setItem("dayana-theme", value); } catch {}
+}
+
+const navLinks = document.querySelectorAll('.nav nav a');
+navLinks.forEach(link => link.addEventListener('click', () => {
+  navLinks.forEach(other => {
+    other.classList.remove('active');
+    other.removeAttribute('aria-current');
   });
-  const sections = links.map(link => document.querySelector(link.hash)).filter(Boolean);
-  function updateSection() {
-    let current = sections[0];
-    for (const section of sections) if (section.getBoundingClientRect().top <= 110) current = section;
-    if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3) current = sections.at(-1);
-    links.forEach(link => {
-      if (link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-  }
-  window.addEventListener("scroll", updateSection, {passive:true});
-  window.addEventListener("resize", updateSection);
-  updateSection();
-})();
+  link.classList.add('active');
+  link.setAttribute('aria-current', 'location');
+}));

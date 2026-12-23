@@ -1,17 +1,13 @@
-# Portafolio · Dayana Santana
+# Portafolio personal — Dayana Santana
 
-Portafolio personal estático en español, construido con HTML, CSS y JavaScript sin dependencias de ejecución.
+Diseño Astro Portfolio + Bento (interpretación propia en HTML, CSS y JavaScript). Tema claro/oscuro, tarjetas adaptables y animaciones respetuosas con la preferencia de movimiento reducido.
 
-- `index.html`: perfil, proyectos, tecnologías y enlaces.
-- `styles.css`: diseño adaptable, temas claro y oscuro y preferencias de movimiento.
-- `script.js`: menú de navegación y selección del tema.
-- `cv.html`: currículum consultable e imprimible desde el navegador.
-- `dayana.jpg`: foto original conservada. `dayana-web.jpg`: copia comprimida para cargar la página más rápido, sin recortar ni retocar el original.
+- `index.html`: presentación, formación, habilidades y proyectos seleccionados.
+- `styles.css`: diseño adaptable, temas y microinteracciones.
+- `script.js`: selector de tema, navegación y animación de aparición de tarjetas.
+- `cv.html`: CV imprimible.
+- `dayana-web.jpg`: copia web optimizada del retrato original conservado en `dayana.jpg`.
+- `proyecto-arroz.jpg`: captura real de la pantalla pública de acceso de Proyecto Arroz.
+- `memoroll-preview.jpg`: captura de una copia local de la interfaz real sin publicaciones; no contiene fotos de terceros.
 
-## Probar
-Abre index.html con los archivos juntos o usa un servidor estático local. No requiere npm ni claves de entorno.
-
-## Despliegue
-El proyecto es estático. La raíz contiene index.html. En Vercel, usa Framework Preset **Other** y el directorio de salida ya configurado para la raíz. 
-
-La sección de contacto contiene enlaces reales; no simula el envío de mensajes. Los créditos de Proyecto Arroz están enlazados a los PR del repositorio del equipo. Las ilustraciones de tarjetas son conceptuales, no capturas de datos reales.
+Se puede abrir localmente sin dependencias, o servir como sitio estático desde Vercel.
