@@ -19,20 +19,42 @@ theme.addEventListener('click', () => {
   try { localStorage.setItem('dayana-theme', dark ? 'dark' : 'light'); } catch {}
 });
 
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+const animatedCards = document.querySelectorAll('.portrait, .tile, .project, .coming, .connect');
+const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+
+if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver((entries) => {
+    if (motionQuery.matches) return;
     for (const entry of entries) {
-      if (entry.isIntersecting) {
-        // Only animate when a card enters the viewport. Content remains visible without JS.
+      if (!entry.isIntersecting) {
+        // Replay when the card fully leaves the screen and enters again.
+        entry.target.classList.remove('revealed', 'tap-motion');
+        delete entry.target.dataset.entered;
+      } else if (entry.intersectionRatio >= .16 && !entry.target.dataset.entered) {
+        entry.target.dataset.entered = 'true';
         entry.target.classList.add('revealed');
-        observer.unobserve(entry.target);
       }
     }
-  }, { threshold: 0.15 });
-  for (const card of document.querySelectorAll('.tile, .project, .coming, .connect')) {
-    observer.observe(card);
-  }
+  }, { threshold: [0, .16] });
+
+  animatedCards.forEach(card => observer.observe(card));
 }
+
+// Hover is for pointers; on a touch screen, a card also responds visibly to a tap.
+// Do not catch or modify taps on links, buttons, or other controls.
+animatedCards.forEach(card => {
+  card.addEventListener('animationend', event => {
+    if (event.target !== card) return;
+    card.classList.remove('revealed', 'tap-motion');
+  });
+  card.addEventListener('pointerup', event => {
+    if (event.pointerType !== 'touch' || motionQuery.matches ||
+        event.target.closest('a,button,input')) return;
+    card.classList.remove('tap-motion', 'revealed');
+    void card.offsetWidth;
+    card.classList.add('tap-motion');
+  });
+});
 
 const navLinks = document.querySelectorAll('.nav nav a');
 navLinks.forEach(link => link.addEventListener('click', () => {

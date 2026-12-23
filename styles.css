@@ -2,23 +2,45 @@
 body.dark{background:#18131f;color:#f6edf9;--ink:#f6edf9;--muted:#c6bacf;--surface:#241e2e;--line:#42354e;--accent:#e6b9f4;--tint:#352740;--shadow:none}body.dark .wash{opacity:.25}body.dark .nav nav .active{background:#f0d1f9;color:#281b34}body.dark .primary{background:#e3baf0;color:#271c2c}body.dark .hero h1 span{color:#d89aea}body.dark .connect{background:#352740;color:#fff}body.dark .connect p,body.dark .connect .eyebrow{color:#d7bddf}
 @media(max-width:880px){.hero{gap:30px}.portrait img{height:300px}.bento{grid-template-columns:1fr 1fr}.stack{grid-row:span 2}.vibe{grid-column:1}.hero h1{font-size:64px}.wrap{width:calc(100% - 36px)}.hero-line{font-size:20px}.project p{min-height:100px}.navright>a{display:none}.project-links{flex-wrap:wrap}}@media(max-width:620px){.wrap{width:calc(100% - 28px)}.nav{height:68px;gap:8px}.wordmark{font-size:16px}.logo{width:29px;height:29px;font-size:20px}.nav nav{gap:0;font-size:11px}.nav nav a{padding:8px 9px}.navright button{width:30px;height:30px;font-size:16px}.nav nav a:last-child{display:none}.hero{grid-template-columns:1fr;gap:20px;padding:30px 5px 29px}.hero h1{font-size:56px;letter-spacing:-3.2px;margin:17px 0}.hero-line{font-size:20px;margin:14px 0 9px}.description{font-size:14px}.hero-actions{gap:9px;margin:20px 0 15px}.button{padding:12px 14px;font-size:12px;min-height:42px}.portrait{transform:none;margin:0 auto;width:min(100%,300px)}.portrait img{height:280px;object-position:center 42%}.bento{grid-template-columns:1fr;gap:10px}.tile{min-height:0;padding:17px}.tile-head{margin-bottom:12px}.stack,.vibe{grid-row:auto;grid-column:auto}.tile h2{font-size:23px}.vibe h2 br{display:none}.section-title{display:block}.section-title h2{font-size:37px}.section-title p{margin-top:8px}.work{padding:36px 0 23px}.projects{grid-template-columns:1fr;gap:12px}.project{padding:12px}.screen{padding:13px 12px 0;min-height:0}.project p{min-height:0}.coming{padding:14px}.coming .mini-label{display:none}.connect{display:block;padding:22px}.connect .button{margin-top:15px}.footer{font-size:10px;flex-wrap:wrap}.wash{height:590px}}
 
-/* Microinteracciones: el diseño se mantiene intacto; movimiento breve, sin saltos. */
+/* Animaciones visibles al entrar en pantalla y al tocar/pasar el puntero.
+   No se oculta contenido si JS no carga; el movimiento reducido siempre se respeta. */
 .skip{position:fixed;left:16px;top:-90px;z-index:20;background:#2b1935;color:#fff;padding:12px;border-radius:8px}.skip:focus{top:12px}
 a:focus-visible,button:focus-visible{outline:2px solid #a571c1;outline-offset:4px}
-.tile,.project,.coming,.connect,.portrait,.button,.screen img{transition:transform .26s cubic-bezier(.2,.7,.2,1),box-shadow .26s ease,border-color .26s ease}
+.tile,.project,.coming,.connect,.portrait,.button,.screen img{transition:transform .35s cubic-bezier(.22,.8,.2,1),box-shadow .35s ease,border-color .35s ease}
 .screen{isolation:isolate}.project .screen img{transform-origin:center bottom}
 @media(hover:hover) and (pointer:fine){
- .tile:hover,.project:hover,.coming:hover,.connect:hover{transform:translateY(-4px);border-color:#c99ad7;box-shadow:0 16px 34px #82509e1c}
- .portrait:hover{transform:rotate(0deg) translateY(-5px);box-shadow:0 20px 50px #6c438b30}
- .project:hover .screen img{transform:scale(1.025)}
- .button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #82509e28}
+ .tile:hover,.project:hover,.coming:hover,.connect:hover{transform:translateY(-8px);border-color:#b982cf;box-shadow:0 17px 38px #82509e29}
+ .portrait:hover{transform:rotate(0deg) translateY(-7px);box-shadow:0 20px 50px #6c438b35}
+ .project:hover .screen img{transform:scale(1.045)}
+ .button:hover{transform:translateY(-3px);box-shadow:0 8px 20px #82509e28}
 }
 .tile:focus-within,.project:focus-within,.coming:focus-within,.connect:focus-within{border-color:#b98fcc}
-@media(hover:none){.button:active,.project a:active,.vibe a:active{transform:scale(.98)}}
-@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes photoIn{from{opacity:0;transform:rotate(1.7deg) translateY(14px)}to{opacity:1;transform:rotate(1.7deg) translateY(0)}}
-@keyframes photoMobileIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:no-preference){.hero-copy{animation:riseIn .55s backwards}.portrait{animation:photoIn .65s .06s backwards}.tile.revealed,.project.revealed,.coming.revealed,.connect.revealed{animation:riseIn .48s cubic-bezier(.2,.7,.2,1) backwards}}
-@media(max-width:620px) and (prefers-reduced-motion:no-preference){.portrait{animation-name:photoMobileIn}}
+@keyframes cardEnter{
+ 0%{opacity:.25;transform:translateY(40px) scale(.96)}
+ 68%{opacity:1;transform:translateY(-3px) scale(1.004)}
+ 100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes portraitEnter{
+ 0%{opacity:.25;transform:translateY(35px) scale(.94) rotate(-2deg)}
+ 72%{opacity:1;transform:translateY(-3px) scale(1.015) rotate(2.2deg)}
+ 100%{opacity:1;transform:translateY(0) scale(1) rotate(1.7deg)}
+}
+@keyframes portraitEnterMobile{
+ 0%{opacity:.25;transform:translateY(35px) scale(.94) rotate(-2deg)}
+ 72%{opacity:1;transform:translateY(-3px) scale(1.015) rotate(.5deg)}
+ 100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+}
+@keyframes cardTap{0%,100%{transform:scale(1)}35%{transform:scale(.965)}70%{transform:scale(1.012)}}
+@keyframes portraitTapDesktop{0%,100%{transform:rotate(1.7deg) scale(1)}35%{transform:rotate(0deg) scale(.97)}70%{transform:rotate(2.2deg) scale(1.015)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero-copy,.tile.revealed,.project.revealed,.coming.revealed,.connect.revealed{animation:cardEnter .85s cubic-bezier(.2,.65,.22,1) backwards}
+ .portrait.revealed{animation:portraitEnter .9s cubic-bezier(.2,.65,.22,1) backwards}
+ .tile.tap-motion,.project.tap-motion,.coming.tap-motion,.connect.tap-motion{animation:cardTap .46s ease-in-out both}
+ .portrait.tap-motion{animation:portraitTapDesktop .46s ease-in-out both}
+}
+@media(max-width:620px) and (prefers-reduced-motion:no-preference){
+ .portrait.revealed{animation-name:portraitEnterMobile}
+ .portrait.tap-motion{animation-name:cardTap}
+}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 body.dark .vibe{border-color:#655474}
